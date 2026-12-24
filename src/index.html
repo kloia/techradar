@@ -1,119 +1,185 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- <link href="/images/favicon.ico" rel="icon" /> -->
-    <!-- <link rel="preconnect" href="https://rsms.me/" /> -->
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" integrity="sha512-byor" crossorigin="anonymous" />
+    <title>Kloia Technology Radar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <title>Kloia Technology Radar</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-
   <body>
-    <div class="hero-banner">
-      <div class="hero-banner__wrapper">
-        <div class="hero-banner__content">
-          <h1 class="hero-banner__title-text">Kloia Technology Radar</h1>
-        </div>
+    <!-- Framer-Style Dark Animated Gradient Hero with Subtle Noise & Light Logo/Text -->
+    <section class="hero" aria-label="Kloia Technology Radar">
+      <div class="hero__atmosphere" aria-hidden="true">
+        <div class="hero__blob hero__blob--1"></div>
+        <div class="hero__blob hero__blob--2"></div>
+        <div class="hero__blob hero__blob--3"></div>
+        <div class="hero__blob hero__blob--4"></div>
+        <div class="hero__blob hero__blob--5"></div>
+        <div class="hero__blob hero__blob--6"></div>
+        <div class="hero__blob hero__blob--7"></div>
+        <div class="hero__blob hero__blob--8"></div>
       </div>
-    </div>
-    <main>
-      <div id="pdf-cover-page">
-        <div class="pdf-banner-header">
-          <img src="/images/kloia-horizontal-logo-multicolor.png" alt="Kloia" class="pdf-kloia-logo" />
-        </div>
-        <h1 class="pdf-title">Kloia Technology Radar</h1>
-        <div class="pdf-powered-by-text">
-          <span>DevOps • Cloud • Platform Engineering</span>
-        </div>
-      </div>
-      <div class="helper-description home-page">
-        <p>
-          Explore <a href="https://kloia.com">Kloia's</a> Technology Radar showcasing our expertise in DevOps, Cloud Native, and Platform Engineering practices.
-          <a href="https://kloia.com/blog">Learn more about our approach.</a>
-        </p>
-        <span class="loader-text">
-          <span class="loader-text__title">Loading Kloia Technology Radar...</span>
-          <div class="loader-wrapper">
-            <div style="animation-delay: 0s"></div>
-            <div style="animation-delay: 0.25s"></div>
-            <div style="animation-delay: 0.75s"></div>
-            <div style="animation-delay: 0.5s"></div>
-          </div>
-        </span>
-      </div>
-      <div id="error-container" class="error-container home-page"></div>
-      <div class="input-sheet-form home-page" style="display: none;">
-        <p>
-          Enter the URL of your
-          <a href="https://kloia.com/blog" target="_blank">Google Sheet, CSV or JSON</a> file below…
-        </p>
-        <form id="byor-form-submit" method="get">
-          <input
-            type="text"
-            name="documentId"
-            id="document-input"
-            placeholder="e.g. https://docs.google.com/spreadsheets/d/<sheetid> or hosted CSV/JSON file"
-            required=""
-          />
-          <input type="submit" value="Build my radar" />
+      <div class="hero__noise" aria-hidden="true"></div>
+      <div class="hero__scrim" aria-hidden="true"></div>
 
-        </form>
-      </div>
-      <div class="graph-header"></div>
-      <div id="radar">
-        <p class="no-blip-text">
-          There are no blips on this quadrant, please check your Google sheet/CSV/JSON file once.
-        </p>
-      </div>
-      <div class="all-quadrants-mobile show-all-quadrants-mobile"></div>
-      <div class="graph-footer"></div>
-    </main>
-    <footer class="home-page kloia-footer">
-      <div class="pdf-footer">
-        <div class="pdf-powered-by-text">
-          <div class="pdf-footer-title">Kloia Technology Radar</div>
-          <a class="radar-link" id="generated-radar-link" href="https://kloia.com">
-            kloia.com
+      <div class="hero__inner">
+        <div class="hero__top">
+          <a href="#all" class="brand-logo-link" id="reset-home-logo" aria-label="Kloia Technology Radar Home">
+            <img src="/images/kloia-logo-color.png" alt="Kloia" class="brand-logo" />
           </a>
         </div>
+
+        <div class="hero__content">
+          <h1 class="hero__title" id="reset-home-title">Kloia Technology Radar</h1>
+          <p class="hero__subtitle">
+            Explore Kloia's Technology Radar showcasing our expertise in DevOps, Cloud Native, and Platform Engineering
+            practices.
+          </p>
+          <div class="hero__actions">
+            <a href="https://kloia.com" target="_blank" rel="noopener" class="hero__btn hero__btn--primary"
+              >Explore kloia</a
+            >
+            <a
+              href="https://www.kloia.com/about-us"
+              target="_blank"
+              rel="noopener"
+              class="hero__btn hero__btn--secondary"
+              >About Us</a
+            >
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- Borderless White Content Sheet with Large Top Corners -->
+    <main class="content-sheet">
+      <div class="content-container">
+        <!-- Quadrant Tabs & Search -->
+        <div class="controls-bar">
+          <nav class="quadrant-tabs" aria-label="Radar Quadrants" id="quadrant-tabs">
+            <button type="button" class="quadrant-tab is-active" data-quadrant="all">All quadrants</button>
+            <button type="button" class="quadrant-tab" data-quadrant="Techniques">Techniques</button>
+            <button type="button" class="quadrant-tab" data-quadrant="Platforms">Platforms</button>
+            <button type="button" class="quadrant-tab" data-quadrant="Tools">Tools</button>
+            <button type="button" class="quadrant-tab" data-quadrant="Languages &amp; Frameworks">
+              Languages &amp; Frameworks
+            </button>
+          </nav>
+
+          <div class="mobile-quadrant-select-wrap">
+            <label for="mobile-quadrant-select" class="sr-only">Select Quadrant</label>
+            <select id="mobile-quadrant-select" class="mobile-quadrant-select">
+              <option value="all">All quadrants</option>
+              <option value="Techniques">Techniques</option>
+              <option value="Platforms">Platforms</option>
+              <option value="Tools">Tools</option>
+              <option value="Languages &amp; Frameworks">Languages &amp; Frameworks</option>
+            </select>
+          </div>
+
+          <div class="search-box" id="search-box">
+            <svg class="search-box__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M9 15.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm4.8-1.7 3.7 3.7"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              type="search"
+              id="radar-search"
+              class="search-box__input"
+              placeholder="Search this radar"
+              autocomplete="off"
+              aria-label="Search this radar"
+            />
+            <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <!-- Loading / Error States -->
+        <div id="radar-status" class="radar-status">Loading Kloia Technology Radar...</div>
+
+        <!-- Interactive Radar + Side-by-Side Accordion Workspace -->
+        <div class="radar-workspace" id="radar-workspace" hidden>
+          <div class="mobile-quadrant-cards" id="mobile-quadrant-cards" aria-label="Choose a quadrant">
+            <button type="button" class="mobile-q-card" data-quadrant="Techniques" style="--q-accent: #0661d0">
+              Techniques
+            </button>
+            <button type="button" class="mobile-q-card" data-quadrant="Platforms" style="--q-accent: #1db8d4">
+              Platforms
+            </button>
+            <button type="button" class="mobile-q-card" data-quadrant="Tools" style="--q-accent: #042751">Tools</button>
+            <button
+              type="button"
+              class="mobile-q-card"
+              data-quadrant="Languages &amp; Frameworks"
+              style="--q-accent: #e2bf14"
+            >
+              Languages &amp; Frameworks
+            </button>
+          </div>
+
+          <aside class="accordion-panel" id="accordion-panel" aria-label="Quadrant Technologies">
+            <div class="accordion-panel__header">
+              <h2 class="accordion-panel__title" id="accordion-quadrant-title"></h2>
+              <button type="button" class="accordion-panel__back" id="back-to-all">All quadrants</button>
+            </div>
+            <div id="accordion-list" class="accordion-list"></div>
+          </aside>
+
+          <section class="radar-panel" aria-label="Technology Radar Chart">
+            <div id="radar-svg-wrap" class="radar-svg-wrap"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Kloia Footer (Same Logo Top & Bottom) -->
+    <footer class="kloia-footer">
       <div class="kloia-footer__content">
         <div class="kloia-footer__brand">
-          <img src="/images/kloia-horizontal-logo-multicolor.png" alt="Kloia" class="kloia-footer__logo" />
+          <a href="#all" class="brand-logo-link" id="footer-home-logo" aria-label="Kloia">
+            <img src="/images/kloia-logo-color.png" alt="Kloia" class="brand-logo" />
+          </a>
           <p class="kloia-footer__tagline">
-            Empowering businesses with modern software practices—Kloia helps you transition, upskill, and optimize for long-term success in DevOps, Cloud, Testing, and AI.
+            Empowering businesses with modern software practices—Kloia helps you transition, upskill, and optimize for
+            long-term success in DevOps, Cloud, Testing, and AI.
           </p>
         </div>
+
         <div class="kloia-footer__links">
           <div class="kloia-footer__column">
             <h4>Solutions</h4>
-            <a href="https://kloia.com/solutions/devops">DevOps Solutions</a>
-            <a href="https://kloia.com/solutions/cloud">Cloud Solutions</a>
-            <a href="https://www.kloia.com/solutions/observability">Observability Solutions</a>
-            <a href="https://www.kloia.com/genai">GenAI Solutions</a>
-            <a href="https://www.kloia.com/solutions/application-modernization">Application Modernization</a>
-            <a href="https://www.kloia.com/solutions/testing">Testing Solutions</a>
+            <a href="https://kloia.com/solutions/devops" target="_blank" rel="noopener">DevOps Solutions</a>
+            <a href="https://kloia.com/solutions/cloud" target="_blank" rel="noopener">Cloud Solutions</a>
+            <a href="https://www.kloia.com/solutions/observability" target="_blank" rel="noopener"
+              >Observability Solutions</a
+            >
+            <a href="https://www.kloia.com/genai" target="_blank" rel="noopener">GenAI Solutions</a>
+            <a href="https://www.kloia.com/solutions/application-modernization" target="_blank" rel="noopener"
+              >Application Modernization</a
+            >
+            <a href="https://www.kloia.com/solutions/testing" target="_blank" rel="noopener">Testing Solutions</a>
           </div>
           <div class="kloia-footer__column">
             <h4>Company</h4>
-            <a href="https://kloia.com/about-us">About</a>
-            <a href="https://kloia.com/casestudies">Case Studies</a>
-            <a href="https://kloia.com/blog">Blog</a>
-            <a href="https://kloia.com/contact">Contact</a>
+            <a href="https://kloia.com/about-us" target="_blank" rel="noopener">About</a>
+            <a href="https://kloia.com/casestudies" target="_blank" rel="noopener">Case Studies</a>
+            <a href="https://kloia.com/blog" target="_blank" rel="noopener">Blog</a>
+            <a href="https://kloia.com/contact" target="_blank" rel="noopener">Contact</a>
           </div>
         </div>
       </div>
-
     </footer>
-    <div class="pdf-page-footer">
-      <div class="footer-left">kloia.com</div>
-      <div class="footer-right">
-        Technology Radar, <span class="footer-date">dd/mm/yyyy</span> | <span class="footer-page-number">00</span>
-      </div>
-    </div>
+
+    <!-- Floating Tooltip -->
+    <div id="radar-tooltip" class="radar-tooltip" role="tooltip" hidden></div>
   </body>
 </html>
